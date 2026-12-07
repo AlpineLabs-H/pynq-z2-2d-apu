@@ -1,4 +1,4 @@
-module hdmi_timing_controller #(
+module video_timing #(
     // Horizontal timing parameters (pixels) - Default 480p60
     parameter int H_ACTIVE      = 640,
     parameter int H_FRONT_PORCH = 16,
