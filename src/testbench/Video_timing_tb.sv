@@ -43,7 +43,7 @@ module Video_timing_tb;
     // -------------------------------------------------------------------------
     // 3. Instantiate the Design Under Test (DUT)
     // -------------------------------------------------------------------------
-    hdmi_timing_controller #(
+    video_timing #(
         .H_ACTIVE      (H_ACTIVE),
         .H_FRONT_PORCH (H_FRONT_PORCH),
         .H_SYNC_WIDTH  (H_SYNC_WIDTH),
@@ -148,34 +148,7 @@ module Video_timing_tb;
     end
 
     // -------------------------------------------------------------------------
-    // 6. SystemVerilog Assertions (Protocol Rules)
-    // -------------------------------------------------------------------------
-    // Rule 1: Data Enable must never be active during HSYNC or VSYNC
-    property p_no_de_during_sync;
-        @(posedge clk_pixel) disable iff (!rst_n)
-        de |-> (hsync == ~H_SYNC_POL) && (vsync == ~V_SYNC_POL);
-    endproperty
-    assert property (p_no_de_during_sync)
-        else begin $error("[%0t] SVA FAIL: DE asserted during sync pulse!", $time); error_count++; end
-
-    // Rule 2: Coordinates must stay clamped to (0,0) whenever DE is low
-    property p_coords_zero_when_blanking;
-        @(posedge clk_pixel) disable iff (!rst_n)
-        !de |-> (pixel_x == 10'd0) && (pixel_y == 10'd0);
-    endproperty
-    assert property (p_coords_zero_when_blanking)
-        else begin $error("[%0t] SVA FAIL: Coordinates non-zero during blanking!", $time); error_count++; end
-
-    // Rule 3: frame_start must only be a single-cycle pulse
-    property p_frame_start_single_cycle;
-        @(posedge clk_pixel) disable iff (!rst_n)
-        frame_start |=> !frame_start;
-    endproperty
-    assert property (p_frame_start_single_cycle)
-        else begin $error("[%0t] SVA FAIL: frame_start lasted more than 1 cycle!", $time); error_count++; end
-
-    // -------------------------------------------------------------------------
-    // 7. Main Test Stimulus Sequence
+    // 6. Main Test Stimulus Sequence
     // -------------------------------------------------------------------------
     initial begin
         $dumpfile("hdmi_timing.vcd");

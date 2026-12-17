@@ -1,10 +1,11 @@
-../src/rtl/cmd_fifi.sv
 ../src/rtl/curve_draw.sv
 ../src/rtl/draw_ctl.sv
+../src/rtl/font_rom.sv
 ../src/rtl/framebuffer.sv
+../src/rtl/gpu_axi_lite.sv
+../src/rtl/gpu_core.sv
 ../src/rtl/line_draw.sv
 ../src/rtl/rect_fill.sv
-../src/rtl/spi_slave.sv
-../src/rtl/top_level_design.sv
-../src/rtl/vga_out.sv
+../src/rtl/scanout.sv
+../src/rtl/text_draw.sv
 ../src/rtl/video_timing.sv
